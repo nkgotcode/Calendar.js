@@ -5583,24 +5583,25 @@ function calendarJs(I, ua, V) {
                                   : oa(w, "UNTIL=") && (v = w.split("=")[1]);
                         }
                         p(t) &&
-                            (p(u) && ((u = parseInt(u)), 2 <= u && "WEEKLY" !== t && (l.repeatEveryCustomValue = u)),
+                            (p(u) && ((u = parseInt(u)), 2 <= u && !("WEEKLY" === t && 2 === u) && (l.repeatEveryCustomValue = u)),
                             p(l.repeatEveryCustomValue)
-                                ? "DAILY" === t
+                                ? ((l.repeatEvery = y.custom),
+                                  "DAILY" === t
                                     ? (l.repeatEveryCustomType = M.daily)
                                     : "WEEKLY" === t
                                       ? (l.repeatEveryCustomType = M.weekly)
                                       : "MONTHLY" === t
                                         ? (l.repeatEveryCustomType = M.monthly)
-                                        : "YEARLY" === t && (l.repeatEveryCustomType = M.yearly)
+                                        : "YEARLY" === t && (l.repeatEveryCustomType = M.yearly))
                                 : "DAILY" === t
                                   ? (l.repeatEvery = y.everyDay)
-                                  : "WEEKLY" === t
+                                  : "WEEKLY" === t && 2 === u
+                                    ? (l.repeatEvery = y.every2Weeks)
+                                    : "WEEKLY" === t
                                     ? (l.repeatEvery = y.everyWeek)
                                     : "MONTHLY" === t
                                       ? (l.repeatEvery = y.everyMonth)
-                                      : "MONTHLY" === t && 2 === u
-                                        ? (l.repeatEvery = y.every2Weeks)
-                                        : "YEARLY" === t && (l.repeatEvery = y.everyYear),
+                                      : "YEARLY" === t && (l.repeatEvery = y.everyYear),
                             p(v) && ((g = Gh(v)), g.setDate(g.getDate() - 1), (l.repeatEnds = g)));
                     }
             }

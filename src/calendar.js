@@ -11159,12 +11159,14 @@ function calendarJs( elementOrId, options, searchOptions ) {
             if ( isDefined( interval ) ) {
                 interval = parseInt( interval );
 
-                if ( interval >= 2 && freq !== "WEEKLY" ) {
+                if ( interval >= 2 && !( freq === "WEEKLY" && interval === 2 ) ) {
                     readingEventDetails.repeatEveryCustomValue = interval;
                 }
             }
             
             if ( isDefined( readingEventDetails.repeatEveryCustomValue ) ) {
+                readingEventDetails.repeatEvery = _enum_RepeatType.custom;
+
                 if ( freq === "DAILY" ) {
                     readingEventDetails.repeatEveryCustomType = _enum_RepeatCustomType.daily;
                 } else if ( freq === "WEEKLY" ) {
@@ -11178,12 +11180,12 @@ function calendarJs( elementOrId, options, searchOptions ) {
                 
                 if ( freq === "DAILY" ) {
                     readingEventDetails.repeatEvery = _enum_RepeatType.everyDay;
+                } else if ( freq === "WEEKLY" && interval === 2 ) {
+                    readingEventDetails.repeatEvery = _enum_RepeatType.every2Weeks;
                 } else if ( freq === "WEEKLY" ) {
                     readingEventDetails.repeatEvery = _enum_RepeatType.everyWeek;
                 } else if ( freq === "MONTHLY" ) {
                     readingEventDetails.repeatEvery = _enum_RepeatType.everyMonth;
-                } else if ( freq === "MONTHLY" && interval === 2 ) {
-                    readingEventDetails.repeatEvery = _enum_RepeatType.every2Weeks;
                 } else if ( freq === "YEARLY" ) {
                     readingEventDetails.repeatEvery = _enum_RepeatType.everyYear;
                 }
